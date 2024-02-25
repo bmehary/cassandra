@@ -4,34 +4,47 @@ services:
     image: cassandra:5 
     ports:
       - 9042:9042 
-    environment:
+    environment: &environment
       CASSANDRA_SEEDS: cassandra1,cassandra2,cassandra3
+      CASSANDRA_DC: DC1 
+      CASSANDRA_RACK: RACK1 
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch 
+      CASSANDRA_NUM_TOKENS: 128 
     networks:
       - cassandra-network
     volumes:
-      - cassandra_data:/var/lib/cassandra
-      # - ./data.cql:/var/lib/cassandra/data.cql
+      - cassandra_data_1:/var/lib/cassandra
 
-  # cassandra2:
-  #   image: cassandra:5 
-  #   environment:
-  #     CASSANDRA_SEEDS: cassandra1,cassandra2,cassandra3
-  #   networks:
-  #     - cassandra-network
-  #   volumes:
-  #     - cassandra_data:/var/lib/cassandra
+  cassandra2:
+    image: cassandra:5
+    ports:
+      - 9043:9042  
+    environment: *environment
+    networks:
+      - cassandra-network
+    volumes:
+      - cassandra_data_2:/var/lib/cassandra
+    depends_on:
+      cassandra1:
+        condition: service_started 
 
-  # cassandra3:
-  #   image: cassandra:5 
-  #   environment:
-  #     CASSANDRA_SEEDS: cassandra1,cassandra2,cassandra3
-  #   networks:
-  #     - cassandra-network
-  #   volumes:
-  #     - cassandra_data:/var/lib/cassandra
+  cassandra3:
+    image: cassandra:5 
+    ports:
+      - 9044:9042 
+    environment: *environment
+    networks:
+      - cassandra-network
+    volumes:
+      - cassandra_data_3:/var/lib/cassandra
+    depends_on:
+      cassandra2:
+        condition: service_started 
 
 volumes:
-  cassandra_data:
+  cassandra_data_1:
+  cassandra_data_2:
+  cassandra_data_3:
 
 networks:
   cassandra-network:
