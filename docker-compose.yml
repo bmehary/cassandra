@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  cassandra1:
+    image: cassandra:5 
+    ports:
+      - 9042:9042 
+    environment:
+      CASSANDRA_SEEDS: cassandra1,cassandra2,cassandra3
+    networks:
+      - cassandra-network
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      # - ./data.cql:/var/lib/cassandra/data.cql
+
+  # cassandra2:
+  #   image: cassandra:5 
+  #   environment:
+  #     CASSANDRA_SEEDS: cassandra1,cassandra2,cassandra3
+  #   networks:
+  #     - cassandra-network
+  #   volumes:
+  #     - cassandra_data:/var/lib/cassandra
+
+  # cassandra3:
+  #   image: cassandra:5 
+  #   environment:
+  #     CASSANDRA_SEEDS: cassandra1,cassandra2,cassandra3
+  #   networks:
+  #     - cassandra-network
+  #   volumes:
+  #     - cassandra_data:/var/lib/cassandra
+
+volumes:
+  cassandra_data:
+
+networks:
+  cassandra-network:

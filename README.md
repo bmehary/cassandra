@@ -1,29 +1,35 @@
 # README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Cassandra example container for testing
 
-### What is this repository for? ###
+### Websites
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+https://cassandra.apache.org/_/quickstart.html
 
-### How do I get set up? ###
+https://github.com/nuvo/docker-cqlsh
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+### Commands
 
-### Contribution guidelines ###
+#### Initialize Cassandra db with data
 
-* Writing tests
-* Code review
-* Other guidelines
+`
+docker run --rm -v "./data.cql:/scripts/data.cql" -e CQLSH_HOST=localhost -e CQLVERSION=3.4.7 --net=host nuvo/docker-cqlsh
+`
 
-### Who do I talk to? ###
+#### Launch interactive bash
+`
+docker run --rm -it -e CQLSH_HOST=localhost -e CQLVERSION=3.4.7 --net=host nuvo/docker-cqlsh bash
+`
 
-* Repo owner or admin
-* Other community or team contact
+#### Launch `cqlsh` session
+
+`
+cqlsh
+`
+
+#### Read data
+`SELECT * FROM store.shopping_cart;`
+
+#### Write Data
+` INSERT INTO store.shopping_cart (userid, item_count) VALUES ('4567', 20);`
+
