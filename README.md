@@ -4,6 +4,9 @@ Cassandra example container for testing
 
 ### Websites
 
+#### Local web ui
+http://localhost:8081
+
 #### Cassandra quick starter
 https://cassandra.apache.org/_/quickstart.html
 
@@ -38,3 +41,17 @@ cqlsh
 #### Write Data
 ` INSERT INTO store.shopping_cart (userid, item_count) VALUES ('4567', 20);`
 
+#### Nodetool Util
+
+#### Nodetool docs
+https://docs.datastax.com/en/cassandra-oss/3.x/cassandra/tools/toolsNodetool.html
+
+#### Nodetool statusgossip
+https://docs.datastax.com/en/cassandra-oss/3.x/cassandra/tools/toolsStatusGossip.html
+
+
+### Misc
+
+#### Issue with cassandra heap size when clustering (multi-node)
+
+- This [Github PR](https://github.com/docker-library/cassandra/issues/144) describes solution and how to set the heap size for local clustering. [Tuning Resources](https://docs.datastax.com/en/archived/cassandra/3.0/cassandra/operations/opsTuneJVM.html)
