@@ -41,7 +41,7 @@ cqlsh
 #### Write Data
 ` INSERT INTO store.shopping_cart (userid, item_count) VALUES ('4567', 20);`
 
-#### Nodetool Util
+### Nodetool Util
 
 #### Nodetool docs
 https://docs.datastax.com/en/cassandra-oss/3.x/cassandra/tools/toolsNodetool.html
